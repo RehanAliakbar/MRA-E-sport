@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+
+
+@theme {
+  --color-primary: #6C5CE7;    
+  --color-secondary: #00CEC9; 
+  --color-accent: #FD79A8;     
+  --color-bg: #0F172A;         
+  --color-card: #1E293B;
+  --color-text: #F1F5F9;
+}
+
+
+
+body{
+  background: #0F172A;
+  color: #f1f5f9;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+.home-bg{
+  position: fixed;
+  /* height:calc(100vh - 80px); */
+  height: 100%;
+  margin-top: 60px;
+  background-image: url('./assets/image.png');
+  background-position: center;
+  top: 0;
+  left: 0;
+  background-repeat: no-repeat;
+  background-size: 100%;
+  width: 100%;
+  z-index:-100;
+}
+
+.home-bg-overlay{
+  height: 100%;
+  position:fixed;
+  top:0;
+  left:0;
+  background: linear-gradient( #0F172A, rgba(0, 0, 0, 0.546));
+  width: 100%;
+
+}
+
+::-webkit-scrollbar{
+  display: none;
+}
+.sub-text::after{
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(45deg, #00cecba8, #FD79A8 , #6C5CE7);
+  filter:blur(1px);
+}
+.winner-sub-text::after{
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #00CEC9;
+  filter:blur(1px);
+}
+  /* .gradient-text{
+    background:linear-gradient(45deg, #00cecba8, #FD79A8 , #6C5CE7) ;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color:transparent;
+
+  } */
+   
+ @layer components{
+  section{
+    @apply h-[80vh] py-10 md:min-h-[calc(100vh-80px)]   p-5  relative
+  }
+  .primary-btn{
+    @apply px-5 py-2  text-xl font-semibold rounded bg-primary/30 border border-primary shadow hover:transform hover:translate-y-2 cursor-pointer  backdrop-blur-xl
+  }
+  .secondary-btn{
+    @apply px-5 py-2 text-xl font-semibold rounded bg-secondary/30 border border-secondary shadow hover:transform hover:translate-y-2 cursor-pointer  backdrop-blur-xl
+  }
+  .inpMain{
+    @apply bg-primary/10 w-full p-3 rounded-lg outline-none border border-primary/80 shadow-sm 
+  }
+  .grid-card{
+    @apply bg-primary/20 rounded  border border-primary/50 text-center min-h-120 shadow shadow-[rgba(0,0,0,.2)] overflow-auto
+  }
+  .grid-card-flex{
+    @apply flex flex-col gap-3 justify-between 
+  }
+  .grid-card-heading-bar{
+    @apply border-b  top-0 h-25 sticky bg-primary/10 backdrop-blur-2xl border-primary/50 mb-2 py-2
+  }
+  .grid-card-hading{
+    @apply text-4xl font-bold mb-2
+  }
+  .methodBtn{
+    @apply bg-primary/50 p-3 w-[50%] rounded-lg text-xl shadow shadow-[rgba(0,0,0,.2)]
+  }
+  .history-card{
+    @apply flex justify-between text-left px-3 py-2 bg-primary/10 rounded-lg border border-primary/50 shadow
+  }
+  .image {
+    @apply  bg-cover w-full h-full rounded-full bg-center opacity-50
+  }
+  .readOnlyInput{
+    @apply border w-full px-3 py-2 rounded border-primary/50 bg-primary/20 mb-2 outline-none mt-1 text-text/80 text-xl 
+  }
+  .profileOptionCard{
+    @apply rounded-lg bg-primary/10 border border-primary/50 shadow h-55
+  }
+  .joinedMatchInfo{
+    @apply bg-primary/50 border border-primary/50 text-lg flex justify-center items-center rounded shadow-2xl text-text/50
+  }
+  .joinedMatchInfo span{
+    @apply text-2xl ml-2 text-text
+  }
+  .homeTournamentCard{
+    @apply bg-primary/10 hover:bg-primary/15 hover:border-primary/80 hover:shadow-2xl transform hover:-translate-y-2 transition-all ease-in  pb-2 backdrop-blur-xl shadow border border-primary/50 rounded-lg overflow-auto h-120
+  }
+  
+ }
+@keyframes animate-scan {
+  0%,100%{
+    transform: translateY(-110%);
+  }
+  50%{
+    transform: translate(100%);
+  }
+}
+
+
+@keyframes fadeSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 3px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+}
