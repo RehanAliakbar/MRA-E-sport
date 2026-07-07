@@ -9,7 +9,7 @@ import {Button} from "../../components/ui/Button";
 const CreateTournamentPage = () => {
   const [formData, setFormData] = useState({
     title: "",
-    teams: "",
+    slot: "",
     gameName:"",
     entry: "",
     prize: "",
@@ -35,7 +35,7 @@ const CreateTournamentPage = () => {
 
       gameData.append("img", img);
       gameData.append("title", formData.title);
-      gameData.append("teams", formData.teams);
+      gameData.append("slot", formData.slot);
       gameData.append("gameName", formData.gameName);
       gameData.append("mode", formData.mode);
       gameData.append("entry", formData.entry);
@@ -83,10 +83,10 @@ const CreateTournamentPage = () => {
 
           <Input
             type={"number"}
-            placeholder={"Teams"}
-            value={formData.teams}
+            placeholder={"slot"}
+            value={formData.slot}
             change={handleChange}
-            name={"teams"}
+            name={"slot"}
           />
 
           <Input

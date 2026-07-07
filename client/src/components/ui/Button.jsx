@@ -2,7 +2,7 @@ import {RiPlayFill} from "react-icons/ri"
 
 export const Button = ({text, click, style, id, disabled, icon, link }) => {
   return (
-    <button className={` bg-secondary/30  border border-secondary    px-5 py-2 rounded hover:bg-secondary/50 flex justify-center font-semibold  items-center gap-2 text-center transition-all ${style} `}
+    <button className={` bg-secondary/30  border border-secondary    px-5 py-2 rounded hover:bg-secondary/50 flex justify-center font-semibold  items-center gap-2 text-center transition-all cursor-pointer transform hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20   ${style} `}
     onClick={click}
     disabled={disabled}
     >

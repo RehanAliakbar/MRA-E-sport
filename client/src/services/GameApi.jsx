@@ -47,3 +47,4 @@ export const getNextGame = async ()=>{
   )
   return res
 }
+

@@ -18,6 +18,10 @@ import MyMatches from "../pages/userpage/MyMatches";
 import EditProfile from "../pages/Profile/EditProfile";
 import Contact from "../pages/contact/Contact";
 import CreateTournamentPage from "../pages/admin/CreateTournamentPage";
+import EmployeeRouter from "./EmployeeRouter";
+import AdminDashboard from "../pages/admin/AdminDashboard";
+import TournamentPageDashboard from "../pages/admin/TournamentPageDashboard";
+import AllUsersPageDashboard from "../pages/admin/AllUsersPageDashboard";
 
 
 export const router = createBrowserRouter([
@@ -76,31 +80,49 @@ export const router = createBrowserRouter([
             {
                 path:'/admin',
                 element:(
-                    <AdminRoute>
+                    <EmployeeRouter>
                         <CreateTournamentPage/>
-                    </AdminRoute>
+                    </EmployeeRouter>
                 )
             },
             {
                 path:'/game-participants',
                 element:(
-                    <AdminRoute>
+                    <EmployeeRouter>
                         <GameParticipant/>
-                    </AdminRoute>
+                    </EmployeeRouter>
                 )
             },
             {
                 path:'/match-participants/:id',
                 element:(
-                    <AdminRoute>
+                    <EmployeeRouter>
                         <ParticipantsName/>
-                    </AdminRoute>
+                    </EmployeeRouter>
                 )
             },{
                 path:"/match-participant-profile/user/:id/game/:gameId",
-                element:<AdminRoute>
+                element:<EmployeeRouter>
                     <ParticipantProfile/>
+                </EmployeeRouter>
+            },
+            {
+                path:"admin-dashboard",
+                element:<AdminRoute>
+                    <AdminDashboard/>
                 </AdminRoute>
+            },
+            {
+                path:"/tournament-page-dashboard/:id",
+                element:<EmployeeRouter>
+                    <TournamentPageDashboard/>
+                </EmployeeRouter>
+            },
+            {
+                path:"/get-all-users-dashboard",
+                element:<EmployeeRouter>
+                    <AllUsersPageDashboard/>
+                </EmployeeRouter>
             }
             
         ]

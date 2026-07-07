@@ -18,6 +18,9 @@ body{
   color: #f1f5f9;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
+.overflowHidden{
+  overflow: hidden;
+}
 .home-bg{
   position: fixed;
   /* height:calc(100vh - 80px); */
@@ -122,6 +125,24 @@ body{
   }
   .homeTournamentCard{
     @apply bg-primary/10 hover:bg-primary/15 hover:border-primary/80 hover:shadow-2xl transform hover:-translate-y-2 transition-all ease-in  pb-2 backdrop-blur-xl shadow border border-primary/50 rounded-lg overflow-auto h-120
+  }
+  .dashboard-li{
+    @apply p-2 rounded-lg my-3 hover:bg-primary/20 hover:scale-110 transform hover:-translate-1 transition-all
+  }
+  .dashboard-a{
+    @apply flex items-center gap-2 text-lg font-light
+
+  }
+
+  .user-dashboard-th{
+
+    @apply px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-gray-400
+    
+  }
+
+  .user-dashboard-td{
+    @apply block md:table-cell px-6 py-3 md:py-4 text-sm text-gray-300 flex items-center justify-between md:justify-normal before:content-[attr(data-label)] before:block md:before:hidden before:font-semibold before:text-gray-400 before:mr-4
+
   }
   
  }

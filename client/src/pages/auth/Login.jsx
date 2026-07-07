@@ -31,15 +31,14 @@ const Login = () => {
 
     try {
       setLoading(true);
-      console.log(formData)
+  
       const response = await API.post("/auth/login", formData);
-      console.log(response.data.user);
-      setUser(response.data.user);
 
+      setUser(response.data.user);
+      
       navigate("/");
     } catch (err) {
-      console.log(err.response.data);
-      setError(err.response.data);
+      setError(err.response.data.message);
     } finally {
       setLoading(false);
     }
@@ -55,7 +54,7 @@ const Login = () => {
       <div className="bg-primary/20 w-full max-w-md p-8 rounded-2xl">
         <h1 className="text-3xl font-bold text-center mb-6">Login</h1>
        {
-        error && ( <p className="text-center text-xl text-accent/70 mb-5">please enter a valid password</p>)
+        error && ( <p className="text-center text-xl text-accent/70 mb-5">{error}</p>)
        }
         <form className="space-y-4" onSubmit={handleSubmit}>
           <Input

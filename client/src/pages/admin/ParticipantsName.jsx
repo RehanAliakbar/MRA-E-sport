@@ -61,7 +61,7 @@ const ParticipantsName = () => {
     
   }},[id])
 
-  console.log(participants)
+  
 
 
 

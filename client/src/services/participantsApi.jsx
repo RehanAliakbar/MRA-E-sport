@@ -11,3 +11,8 @@ export const searchParticipant = async (data)=>{
    )
    return res
 }
+
+export const getSingleParticipant = async (id, gameId)=>{
+    const res = await participantAPI.get(`/find-participant/${id}/${gameId}`)
+    return res
+}

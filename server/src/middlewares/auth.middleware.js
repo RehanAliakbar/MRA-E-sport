@@ -58,6 +58,34 @@ exports.userAuthentication = async (req,res,next)=>{
   
 }
 
+exports.employeeOrAdminAuthentication = async (req,res,next)=>{
+  const token = req.cookies.token
+  if(!token){
+    res.status(401).json({
+      message:"Token not provided."
+    })
+  }
+  try{
+    const decoded = await jwt.verify(token, process.env.JWT_SECRET)
+    if(!decoded){
+      return res.status(401).json({
+        message:"Something went wrong."
+      })
+    }
+
+    if (decoded.role !== 'admin' && decoded.role !== 'employee'){
+      return res.status(403).json({
+        message:"You don't have access to perform the task."
+      })
+    }
+    req.currentUser = decoded
+    next()
+
+  }catch(err){
+    console.log(err)
+  }
+}
+
 exports.authUser = async (req,res,next)=>{
   const token = req.cookies.token
 

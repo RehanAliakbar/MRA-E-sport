@@ -18,9 +18,13 @@ const gamesSchema = new mongoose.Schema({
         type:String,
         required:[true, "Please enter a game mode"]
     },
-    teams:{
+    slot:{
         type:Number,
         required:true
+    },
+    remainSlot:{
+        type:Number,
+        
     },
     entry:{
         type:Number,
@@ -33,6 +37,11 @@ const gamesSchema = new mongoose.Schema({
     time:{
         type:Date,
         required:true
+    },
+    status:{
+        type:String,
+        required:true,
+        default:"Upcoming"
     }
 })
 

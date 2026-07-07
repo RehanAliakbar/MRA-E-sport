@@ -16,7 +16,7 @@ const [tournaments, setTournaments] = useState([])
       setLoading(true)
       const game = await getGame()
 
-   setTournaments(game.games)
+   setTournaments(game.activeGame)
 
    setLoading(false)
     }catch(err){

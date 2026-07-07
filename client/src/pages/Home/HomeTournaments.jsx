@@ -10,7 +10,7 @@ const HomeTournaments = () => {
 
   const [nextGame, setNextGame] = useState(null)
   const {user} = useContext(AuthContext)
-  console.log(user)
+
   const message = nextGame?.nextGame ? "You will get your room ID and password before 15 min of match" : "Hey player, Welcome to MRA e-sport. India's best platform to make your career in gaming."
 
 
@@ -19,14 +19,14 @@ const HomeTournaments = () => {
       const getUserNextGame = async ()=>{
       const res = await getNextGame(user.id)
       setNextGame(res.data.nextGame)
-      console.log("Hello")
+      
     }
       
     getUserNextGame()
     }
 
   },[user])
-  console.log(nextGame)
+
 
  
   

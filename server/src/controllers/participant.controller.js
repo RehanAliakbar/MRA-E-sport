@@ -17,6 +17,17 @@ exports.joinTournament = async (req, res) => {
 
   const alreadyExist = await participantModel.findOne({ teamName, game });
 
+  const slots = gameInfo.slot
+  let remainSlot = gameInfo.remainSlot
+  console.log(slots)
+  console.log(remainSlot)
+  if (remainSlot === 0  ){
+    return res.status(401).json({
+      message:"Slot is full."
+    })
+  }
+
+  
 
   if (userInfo.wallet < entry) {
     return res.status(400).json({
@@ -54,6 +65,8 @@ exports.joinTournament = async (req, res) => {
   });
 
   member = await member.populate("user", "game");
+     gameInfo.remainSlot -= 1
+  await gameInfo.save()
 
   res.status(200).json({
     userInfo,
@@ -102,7 +115,7 @@ exports.getParticipantByGame = async (req, res) => {
 
 exports.findParticipant = async (req, res) => {
   const gameUID = req.body.uid;
-  console.log(gameUID);
+
   const participant = await participantModel
     .findOne({ gameUID })
     .populate("user", "username ")
@@ -117,3 +130,18 @@ exports.findParticipant = async (req, res) => {
     participant,
   });
 };
+
+
+exports.getSingleParticipant = async (req,res)=>{
+  const id = req.params.id
+  const gameId = req.params.game
+
+  console.log(id, gameId)
+  
+  const participant = await participantModel.findOne({user:id, game:gameId}).populate('user').select("-password")
+  res.status(200).json({
+    participant:participant,
+    wallet:participant.user.wallet
+  })
+
+}

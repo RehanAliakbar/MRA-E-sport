@@ -89,6 +89,14 @@ exports.loginUser = async (req,res)=>{
       })
     }
 
+
+    const userState = loginUser.state
+    if(!userState){
+      res.status(403).json({
+        message:"Your account is suspended."
+      })
+    }
+
     const token = jwt.sign({
       id:loginUser._id,
       role:loginUser.role
@@ -119,7 +127,11 @@ exports.loginUser = async (req,res)=>{
 
 exports.getMe = async (req,res)=>{
   const user = await userModel.findById(req.currentUser.id).select("-password")
-  console.log(user)
+  if(!user.state){
+    return res.status(403).json({
+      message:"Your account has been suspended."
+    })
+  }
   
   res.status(200).json({
     message:"user fetched successful.",
@@ -231,4 +243,31 @@ exports.updateUser = async (req,res)=>{
   })
 }
 
+exports.getUsers = async (req,res)=>{
+  const users = await userModel.find().select('-password')
+  const normalUser = users.filter(user=> user.role === 'user')
+  const employee = users.filter(user=> user.role === "employee")
+  res.status(200).json({
+    message:"Users found",
+    normalUser,
+    employee
+  })
+}
 
+exports.blockUser = async (req,res)=>{
+  const id = req.params.id
+  const user = await userModel.findById(id)
+  if(user.role === 'admin'){
+    return res.status(403).json({
+      message:"You can't suspend admin."
+    })
+  }
+  user.state = !user.state
+  await user.save()
+
+  res.status(200).json({
+    message:`User account has been ${user.state ? "Activated" : "Suspended"}.`,
+    user
+  })
+  
+}

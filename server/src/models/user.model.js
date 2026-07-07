@@ -21,7 +21,7 @@ const userSchema = new mongoose.Schema({
     },
     role:{
         type:String,
-        enum:['user', 'admin'],
+        enum:['user', 'admin', "employee"],
         default:'user'
     },
     wallet:{
@@ -43,6 +43,10 @@ const userSchema = new mongoose.Schema({
         required:true,
         default:0
     },
+    state:{
+        type:Boolean,
+        default:true
+    }
    
 
     

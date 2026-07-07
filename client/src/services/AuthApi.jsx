@@ -19,3 +19,21 @@ export const updateUser = async (data)=>{
     return res
 
 }
+
+export const getAllUsers = async()=>{
+    try{
+        const res = await API.get('auth/get-all-users')
+        return res
+    }catch(err){
+        console.log(err)
+    }
+}
+
+export const handleUserState = async (id)=>{
+    try{
+        const res = await API.post(`/auth/block-user/${id}`)
+        return res
+    }catch(err){
+        console.log(err.message)
+    }
+}

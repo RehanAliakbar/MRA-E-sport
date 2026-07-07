@@ -1,5 +1,6 @@
 const UserProfileCard = ({name, img, email, wallet, rank, follower, following}) => {
   return (
+    
     <>
     <div className="grid-card grid-card-flex p-3 items-center ">
           <div className="h-40 w-40 border border-primary rounded-full  ">
@@ -11,12 +12,12 @@ const UserProfileCard = ({name, img, email, wallet, rank, follower, following}) 
                 type="text"
                 readOnly
                 className="readOnlyInput"
-                defaultValue={name? name : `username ${Math.floor(Math.random()) * 100}`}
+                defaultValue={name}
               />
               <input
                 type="text"
                 className="readOnlyInput"
-                defaultValue={email ? email : "Please login "}
+                defaultValue={email}
               />
             </div>
 
@@ -24,13 +25,13 @@ const UserProfileCard = ({name, img, email, wallet, rank, follower, following}) 
               <input
                 type="text"
                 readOnly
-                defaultValue={wallet ? wallet + "" :"0"}
+                defaultValue={wallet }
                 className="readOnlyInput"
               />
               <input
                 type="text"
                 readOnly
-                defaultValue={rank ? rank : "Bronze"}
+                defaultValue={rank}
                 className="readOnlyInput"
               />
             </div>
@@ -39,13 +40,13 @@ const UserProfileCard = ({name, img, email, wallet, rank, follower, following}) 
               <input
                 type="text"
                 readOnly
-                defaultValue={follower ? follower : 0 + " " + "Follower"}
+                defaultValue={follower}
                 className="readOnlyInput"
               />
               <input
                 type="text"
                 readOnly
-                defaultValue={following ? following: 0 + " " + "Following" }
+                defaultValue={following }
                 className="readOnlyInput"
               />
             </div>

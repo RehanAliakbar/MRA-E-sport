@@ -23,7 +23,7 @@ const Navbar = () => {
   useEffect(()=>{
     setUserWallet(user?.wallet)
   },[user])
-  console.log(userWallet)
+
 
   return (
     <nav className="bg-primary/10 border-b border-primary/50 shadow-xl  sticky z-100 backdrop-blur-2xl top-0 left-0 text-white">
@@ -88,6 +88,12 @@ const Navbar = () => {
                   Profile
                 </NavLink>
               )}
+              <NavLink
+            className={({ isActive }) => (isActive ? "text-secondary  transform" : "")}
+            to="/admin-dashboard"
+          >
+            Dashboard
+          </NavLink>
             </>
           ) : (
             <>

@@ -130,7 +130,7 @@ const TournamentDetail = () => {
                   <p className="border border-primary/40 inline-block py-3 px-5 ml-2 rounded-lg">
                     time:
                     <span className="text-secondary font-bold text-l">
-                      {gameData.time}
+                      {new Date(gameData.time).toLocaleString("IN-en")}
                     </span>
                   </p>
                   <p className="border border-primary/40 inline-block p-3 ml-2 rounded-lg">
@@ -139,6 +139,20 @@ const TournamentDetail = () => {
                       {gameData.mode}
                     </span>
                   </p>
+                  
+                  <p className="border border-primary/40 inline-block p-3 ml-2 rounded-lg">
+                    Total Slot: 
+                    <span className="text-secondary font-bold text-l">
+                      {" " + gameData.slot}
+                    </span>
+                  </p>
+                  <p className="border border-primary/40 inline-block p-3 ml-2 rounded-lg">
+                    Remain Slot: 
+                    <span className="text-secondary font-bold text-l">
+                      {" " + gameData.remainSlot}
+                    </span>
+                  </p>
+
                 </div>
               </div>
             </div>

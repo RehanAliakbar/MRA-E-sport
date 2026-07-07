@@ -4,7 +4,7 @@ const uploadFile = require("../services/storage.service");
 const participantModel = require("../models/participant");
 
 exports.createGame = async (req, res) => {
-  const { title, gameName , mode, teams, entry, prize, date, time } = req.body;
+  const { title, gameName , mode, slot, entry, prize, date, time, status= 'Upcoming' } = req.body;
   const img = req.file 
   // console.log(req.file)
   console.log("img: ",img)
@@ -28,10 +28,12 @@ exports.createGame = async (req, res) => {
     title,
     gameName,
     mode,
-    teams,
+    slot,
+    remainSlot:slot,
     entry,
     prize,
     time:matchTime,
+    status
   });
 
   res.status(201).json({
@@ -43,13 +45,82 @@ exports.createGame = async (req, res) => {
 exports.getGames = async (req,res)=>{
   
   const games = await gamesModel.find()
+  console.log(games)
+
+    const now = new Date()
+  const gameTime = games.forEach((game)=>{
+    console.log(game.time)
+    
+    const diffMs = game.time - now
+    const diffMin = diffMs /(1000 * 60)
+    console.log(diffMin.toLocaleString("en-IN"))
+
+    if(Math.abs(diffMin) <= 25){
+      game.status = 'Live'
+    }else if(diffMin > 25){
+      game.status = 'Upcoming'
+    } else {
+      game.status = "Finished"
+    }
+
+     game.save()
+  })
+  
+
+
+  // games[0].status = 
+  // Math.abs(diffMin) <= 25 ? "Live" 
+  // : diffMin >= 2 ? "Upcoming" 
+  // : "Finished"
+
+  
+
+  // await games[0].save()
+  
+
+  const activeGame = games.filter(game=> game.time > new Date() && game.time > new Date().getHours())
+  
+
+  
+  
 
   res.status(200).json({
     message:"Games fetched",
+    activeGame,
     games
   })
 
 }
+
+exports.deleteGame = async (req,res)=>{
+  const id = req.params.id
+  const game = await gamesModel.findByIdAndDelete(id)
+  res.status(200).json({
+    message:"Game Deleted Successful.",
+    game
+  })
+}
+
+exports.editGame = async (req,res)=>{
+  const { title, gameName , mode, slot, entry, prize, date, time } = req.body;
+  const id = req.params.id
+  const gameToUpdate = await gamesModel.findById(id)
+  const game = await gamesModel.findByIdAndUpdate({_id:id},{
+    title:title ? title : gameToUpdate.title ,
+    gameName:gameName ? gameName : gameToUpdate.gameName ,
+    mode:mode ? mode : gameToUpdate.mode ,
+    slot:slot ? slot : gameToUpdate.slot ,
+    entry:entry ? entry : gameToUpdate.entry ,
+    prize:prize ? prize : gameToUpdate.prize ,
+    date:date ? date : gameToUpdate.date ,
+    time:time ? time : gameToUpdate.time ,
+  })
+  res.status(200).json({
+    message:"Game Updated.",
+    game:game
+  })
+}
+
 
 exports.getSingleGame = async (req,res)=>{
   const id = req.params.id
